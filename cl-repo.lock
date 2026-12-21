@@ -1,0 +1,35 @@
+;;; cl-repo.lock -- auto-generated, do not edit
+((:system "alexandria" :version "1.0.1" :index-digest
+  "sha256:d494ab8de2265f0ddd53b8a364fdfa9cfabce955e59c050a1f1df87ba907261b"
+  :registry "https://ghcr.io")
+ (:system "asn1-protocol" :version "0.1.1" :index-digest
+  "sha256:8a937da33c20423dc3d0a021d0a46a56f4b9b42e45035804d37317bfc8930314"
+  :registry "https://ghcr.io")
+ (:system "babel" :version "0.5.0" :index-digest
+  "sha256:e163898ebbfdf2a26b9ce63823e0c4312e122ff4ed6e202150760e0ce9534150"
+  :registry "https://ghcr.io")
+ (:system "concurrency-protocol" :version "0.2.0" :index-digest
+  "sha256:97eb1515baad40e0a985783f08dc602bd6d22c1f4bdbc4c35e19ab983060c522"
+  :registry "https://ghcr.io")
+ (:system "crypto-protocol" :version "0.11.0" :index-digest
+  "sha256:09d3869efda1a0678e6cbb47f28f79b92cb8b973dea97ad95e907cb4e128f40d"
+  :registry "https://ghcr.io")
+ (:system "encoding-protocol" :version "0.16.0" :index-digest
+  "sha256:5e4b77cbcd53b0ba273521d819a57e61d64ca2c2cb8db0bd437004b3ecac6941"
+  :registry "https://ghcr.io")
+ (:system "ip-protocol" :version "0.2.1" :index-digest
+  "sha256:0ad53d8ea044265fc83ff44a57f4d00ad1d41267120c099a058b5a71b6ef6636"
+  :registry "https://ghcr.io")
+ (:system "process-protocol" :version "0.13.0" :index-digest
+  "sha256:3b0c0138e83d5195d9e5863aed9c15e20547a7dd9ca6be76fd84eb23e2095640"
+  :registry "https://ghcr.io")
+ (:system "rove" :version "0.15.0" :index-digest
+  "sha256:838bc6e32533f8edb8c94ce711a228c09554e4ebce86301751c5d73857686679"
+  :registry "https://ghcr.io")
+ (:system "trivial-features" :version "1.0.2" :index-digest
+  "sha256:433c8dcbd97c2124d8892a31add7e5bcffdc0bfa5ede0790585903133beaafe8"
+  :registry "https://ghcr.io"))
+;;; the project files this lock was resolved from
+(:inputs
+ (("cl-stack-icu4j.asd"
+   "sha256:ea29e9bca8c9ff8d8a0517aefea428e8b8885c321290852ad575c1689577e442")))

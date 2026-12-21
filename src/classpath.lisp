@@ -27,12 +27,10 @@
       (merge-pathnames (format nil "lib/icu4j-~A.jar" +icu4j-version+) root))))
 
 (defun %file-sha256-hex (path)
-  "SHA-256 of the file at PATH as lowercase hex, through crypto-protocol."
-  (let ((hasher (crypto-protocol:make-hasher
-                 (or crypto-protocol:*crypto-backend*
-                     (error 'icu4j-error
-                            :message "crypto-protocol:*crypto-backend* is nil; cannot verify the ICU4J jar"))
-                 :sha256))
+  "SHA-256 of the file at PATH as lowercase hex, through crypto-protocol: the
+current backend when one is loaded, else its built-in SHA-256 (#13: no
+crypto backend in the load closure)."
+  (let ((hasher (crypto-protocol:make-hasher crypto-protocol:*crypto-backend* :sha256))
         (buf (make-array 65536 :element-type '(unsigned-byte 8))))
     (with-open-file (in path :element-type '(unsigned-byte 8))
       (loop for n = (read-sequence buf in)

@@ -19,7 +19,7 @@ Non-ABCL loads stubs that error if called.
 
 ## Jar verification
 
-Every resolved jar (`CL_STACK_ICU4J_JAR`, `lib/`, cache, fresh download) is hashed with SHA-256 through `crypto-protocol` (`crypto-backend-ironclad`) and compared with the pinned digest before it reaches the classpath. A download is written to a temporary file and only renamed into the cache after it verifies.
+Every resolved jar (`CL_STACK_ICU4J_JAR`, `lib/`, cache, fresh download) is hashed with SHA-256 through `crypto-protocol` (the loaded crypto backend, else its built-in SHA-256; no backend is a dependency) and compared with the pinned digest before it reaches the classpath. A download is written to a temporary file and only renamed into the cache after it verifies.
 
 A mismatch signals `icu4j-checksum-mismatch` (an `icu4j-error`). Nothing continues past it unless a handler invokes the restart `use-unverified-jar`, the one explicit override for a jar you trust anyway:
 
