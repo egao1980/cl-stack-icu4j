@@ -1,9 +1,9 @@
 (defsystem "cl-stack-icu4j"
-  :version "79.1.1"
+  :version "79.1.2"
   :description "ICU4J (79.1) Java interop for ABCL — classpath bootstrap + Lisp API"
   :author "Nikolai Matiushev"
   :license "MIT"
-  :depends-on ("uiop" "crypto-protocol" "crypto-backend-ironclad" "encoding-protocol")
+  :depends-on ("uiop" (:version "crypto-protocol" "0.6.0") "encoding-protocol")
   :serial t
   :pathname "src"
   :components ((:file "package")

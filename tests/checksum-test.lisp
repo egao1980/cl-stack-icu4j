@@ -28,6 +28,18 @@
     (ok (equal p (verify-icu4j-jar p :expected (string-upcase +abc-sha256+)))
         "hex comparison ignores case")))
 
+(deftest no-crypto-backend-needed
+  ;; #13: the jar is checked with crypto-protocol's built-in SHA-256; no
+  ;; crypto backend (ironclad) in the load closure.
+  (ok (not (member "crypto-backend-ironclad"
+                   (asdf:system-depends-on (asdf:find-system "cl-stack-icu4j"))
+                   :test #'equal)))
+  (ok (not (asdf:component-loaded-p "crypto-backend-ironclad"))
+      "loading cl-stack-icu4j and its tests did not load ironclad's backend")
+  (let ((crypto-protocol:*crypto-backend* nil))
+    (with-temp-jar (p +abc+)
+      (ok (equal p (verify-icu4j-jar p :expected +abc-sha256+))))))
+
 (deftest large-file-hash-streams
   ;; More than one 64 KiB read buffer.
   (let ((data (make-array 200000 :element-type '(unsigned-byte 8))))
