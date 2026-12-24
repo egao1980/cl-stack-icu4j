@@ -17,7 +17,7 @@
   (:cl-repo (:provides ("cl-stack-icu4j"))))
 
 (defsystem "cl-stack-icu4j/tests"
-  :depends-on ("cl-stack-icu4j" "rove")
+  :depends-on ("cl-stack-icu4j" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")

@@ -23,8 +23,11 @@
  (:system "process-protocol" :version "0.13.0" :index-digest
   "sha256:3b0c0138e83d5195d9e5863aed9c15e20547a7dd9ca6be76fd84eb23e2095640"
   :registry "https://ghcr.io")
- (:system "rove" :version "0.15.0" :index-digest
-  "sha256:838bc6e32533f8edb8c94ce711a228c09554e4ebce86301751c5d73857686679"
+ (:system "rove" :version "0.15.1" :index-digest
+  "sha256:352f0c047606faff941e6b55372ac032a2ff8d754965e9ffd2b2d4e9f208b3aa"
+  :registry "https://ghcr.io")
+ (:system "rove-fixtures" :version "0.1.2" :index-digest
+  "sha256:a50c5a3b32c6431a11226528183e546b91f487cfe37f362dd0bf4ec8fa2114d4"
   :registry "https://ghcr.io")
  (:system "trivial-features" :version "1.0.2" :index-digest
   "sha256:433c8dcbd97c2124d8892a31add7e5bcffdc0bfa5ede0790585903133beaafe8"
@@ -32,4 +35,4 @@
 ;;; the project files this lock was resolved from
 (:inputs
  (("cl-stack-icu4j.asd"
-   "sha256:ea29e9bca8c9ff8d8a0517aefea428e8b8885c321290852ad575c1689577e442")))
+   "sha256:18f4469920a9ff8cf1e14a9927ccf50944fc378c16e11029845b4409f27ba57b")))
