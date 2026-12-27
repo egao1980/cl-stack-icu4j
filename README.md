@@ -19,7 +19,9 @@ Non-ABCL loads stubs that error if called.
 
 ## Jar verification
 
-Every resolved jar (`CL_STACK_ICU4J_JAR`, `lib/`, cache, fresh download) is hashed with SHA-256 through `crypto-protocol` (the loaded crypto backend, else its built-in SHA-256; no backend is a dependency) and compared with the pinned digest before it reaches the classpath. A download is written to a temporary file and only renamed into the cache after it verifies.
+Every resolved jar (`CL_STACK_ICU4J_JAR`, `lib/`, cache, fresh download) is hashed with SHA-256 through `crypto-protocol` (the loaded crypto backend, else its built-in SHA-256; no backend is a dependency) and compared with the pinned digest before it reaches the classpath. A download is written to a temporary file and only renamed into the cache after it verifies. When Maven Central is busy (429, 5xx) the download waits, for as long as `Retry-After` says, and tries again up to 6 times (79.1.3, #17).
+
+`format-date`, `format-time` and `format-datetime` take Unix seconds, and `parse-date` returns them. 79.1.3: a number above 1d12 is no longer taken for milliseconds, and a time that is no real number signals `type-error`.
 
 A mismatch signals `icu4j-checksum-mismatch` (an `icu4j-error`). Nothing continues past it unless a handler invokes the restart `use-unverified-jar`, the one explicit override for a jar you trust anyway:
 

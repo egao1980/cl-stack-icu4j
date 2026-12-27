@@ -158,4 +158,14 @@
       (ok (search "a" and-s))
       (ok (search "c" and-s))
       (ok (search "a" or-s))))
+  (deftest date-values-are-unix-seconds
+    ;; 12:00 UTC, so the day is the same in most time zones
+    (ok (equal "Nov 15, 2023" (format-date 1700049600 :locale "en" :skeleton "yMMMd")))
+    (ok (equal "Jul 14, 1969" (format-date (* -171 86400) :locale "en" :skeleton "yMMMd")))
+    (ok (equal "65347" (format-date 2000000000000 :locale "en" :skeleton "y"))
+        "a large number is a far year, not milliseconds")
+    (ok (equal "Nov 15, 2023"
+               (format-date (parse-date "11/15/23" :locale "en" :style :short)
+                            :locale "en" :skeleton "yMMMd")))
+    (ok (signals (format-date "2023-11-15" :locale "en" :style :short) 'type-error)))
 ) ; progn #+abcl
