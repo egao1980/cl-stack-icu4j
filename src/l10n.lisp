@@ -98,21 +98,19 @@
                (:none "NONE"))))
 
   (defun %udate-ms (value)
-    (cond ((numberp value)
-           (if (> (abs value) 1d12)
-               (float value 1d0)
-               (* (float value 1d0) 1000d0)))
-          (t 0d0)))
+    "VALUE, Unix seconds, as the milliseconds java.util.Date takes."
+    (check-type value real)
+    (round (* (rational value) 1000)))
 
   (defun format-date (value &key locale style skeleton)
     (if (and skeleton (plusp (length (string skeleton))))
         (let* ((fmt (%jstatic "getInstanceForSkeleton" "com.ibm.icu.text.DateFormat"
                               (string skeleton) (%locale locale)))
-               (d (%jnew "java.util.Date" (round (%udate-ms value)))))
+               (d (%jnew "java.util.Date" (%udate-ms value))))
           (%jstr (%jcall "format" fmt d)))
         (let* ((fmt (%jstatic "getDateInstance" "com.ibm.icu.text.DateFormat"
                               (%date-style style) (%locale locale)))
-               (d (%jnew "java.util.Date" (round (%udate-ms value)))))
+               (d (%jnew "java.util.Date" (%udate-ms value))))
           (%jstr (%jcall "format" fmt d)))))
 
   (defun format-time (value &key locale style skeleton)
@@ -120,7 +118,7 @@
         (format-date value :locale locale :skeleton skeleton)
         (let* ((fmt (%jstatic "getTimeInstance" "com.ibm.icu.text.DateFormat"
                               (%date-style (or style :short)) (%locale locale)))
-               (d (%jnew "java.util.Date" (round (%udate-ms value)))))
+               (d (%jnew "java.util.Date" (%udate-ms value))))
           (%jstr (%jcall "format" fmt d)))))
 
   (defun format-datetime (value &key locale date-style time-style skeleton)
@@ -130,11 +128,11 @@
                               (%date-style (or date-style :short))
                               (%date-style (or time-style :short))
                               (%locale locale)))
-               (d (%jnew "java.util.Date" (round (%udate-ms value)))))
+               (d (%jnew "java.util.Date" (%udate-ms value))))
           (%jstr (%jcall "format" fmt d)))))
 
   (defun parse-date (string &key locale style)
-    "Parse STRING → universal-time seconds (float). STYLE defaults :short."
+    "Parse STRING → Unix time in seconds (float). STYLE defaults :short."
     (let* ((fmt (%jstatic "getDateInstance" "com.ibm.icu.text.DateFormat"
                           (%date-style (or style :short)) (%locale locale)))
            (d (%jcall "parse" fmt (string string))))

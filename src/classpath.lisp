@@ -58,6 +58,12 @@ a missing hash tool or backend is an error, not a skip."
             :report "Load this jar even though its SHA-256 does not match."
             path)))))
 
+(defparameter *curl-retry-options*
+  '("--retry" "6" "--retry-connrefused" "--retry-max-time" "300" "--connect-timeout" "30")
+  "Maven Central answers 429 at busy times (#17). curl tries again after 408, 429, a
+5xx or a timeout: after the reply's Retry-After, else after 1 s, 2 s, 4 s and so on.
+No new try after 300 s.")
+
 (defun %download-jar (dest)
   "Download the pinned jar to a temporary file next to DEST, verify it, then
 rename it into place, so a bad download never lands in the cache."
@@ -70,7 +76,8 @@ rename it into place, so a bad download never lands in the cache."
     (unwind-protect
          (progn
            (uiop:run-program
-            (list "curl" "-fsSL" "-o" (namestring tmp) *icu4j-maven-url*)
+            (append '("curl" "-fsSL") *curl-retry-options*
+                    (list "-o" (namestring tmp) *icu4j-maven-url*))
             :output t :error-output t)
            (verify-icu4j-jar tmp)
            (rename-file tmp dest)
